@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d47a1">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8">
+<title>البقالة</title>
+<meta name="claude:search" content="تطبيق بقالة لإدارة الديون والمخزن ومبيعات اليوم والأسبوع والشهر والسنة. يدخل التاجر برمز خاص ويسجل ديون العملاء وسدادهم، ويرى العميل حسابه فقط. يعمل على الجوال بدون إنترنت.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f7fd;--card:#fff;--ink:#12233d;--mut:#5d6f8a;--blue:#1565c0;--line:#d6e0ef;--ok:#1b8a3a;--okbg:#e5f5e9;--bad:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1726;--card:#16233a;--ink:#e8eef8;--mut:#9fb1cc;--blue:#4f95ee;--line:#27395a;--ok:#5fd07d;--okbg:#14301f;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0e1726;--card:#16233a;--ink:#e8eef8;--mut:#9fb1cc;--blue:#4f95ee;--line:#27395a;--ok:#5fd07d;--okbg:#14301f;--bad:#ff8a80}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
+#splash{position:fixed;inset:0;background:#1565c0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;transition:opacity .5s}
+#splash h1{font-size:48px;margin:0}#splash p{font-size:24px;margin:8px 0 0}
+main{max-width:520px;margin:0 auto;padding:16px}
+header{background:var(--blue);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+header button{background:transparent;border:1px solid #fff8;color:#fff;border-radius:8px;padding:4px 10px;font:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+input,select{width:100%;padding:12px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+button.b{width:100%;padding:13px;margin:5px 0;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:700}
+button.s{background:var(--card);color:var(--blue);border:1px solid var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:20px;color:var(--blue)}.stat span{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:13px}tr.paid{background:var(--okbg)}.tick{color:var(--ok);font-weight:700}
+.msg{color:var(--bad);font-weight:700;min-height:24px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row a{color:var(--blue);font-weight:700;text-decoration:none}.mut{color:var(--mut);font-size:14px}
+body{padding-bottom:90px}
+.hello{font-size:22px;font-weight:800;margin:4px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.sc{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 3px 10px rgba(27,58,106,.12);border-inline-start:5px solid var(--blue);cursor:pointer}
+.sc.o{border-color:#e8710a}.sc.g{border-color:#2e9e4a}
+.sc .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:#dbe7fb;margin-bottom:6px}
+.sc.o .ic{background:#fde3cf}.sc.g .ic{background:#d3efd9}
+.sc .tt{display:block;font-size:19px;color:var(--blue)}.sc.o .tt{color:#e8710a}.sc.g .tt{color:var(--ok)}
+.big{font-size:28px;font-weight:800;display:block}
+.tr{display:block;width:100%;border:0;border-radius:14px;background:#2e9e4a;color:#fff;padding:16px;text-align:right;font:inherit;margin:14px 0;box-shadow:0 3px 10px rgba(27,58,106,.15)}
+.tr b{display:block;font-size:20px}
+.srch{border-radius:22px;padding:14px 16px;margin:0 0 12px}
+#nav{display:none;position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+#nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#nav button span{font-size:20px}#nav button.on{color:var(--blue);font-weight:700}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='12' y='42' font-size='24' opacity='.10'%3E%F0%9F%9B%92%3C/text%3E%3Ctext x='78' y='78' font-size='22' opacity='.10'%3E%F0%9F%8F%B7%3C/text%3E%3Ctext x='24' y='122' font-size='22' opacity='.10'%3E%F0%9F%A7%BE%3C/text%3E%3Ctext x='100' y='128' font-size='20' opacity='.10'%3E%F0%9F%A5%AB%3C/text%3E%3C/svg%3E");background-size:140px 140px;background-attachment:fixed}
+header{background:linear-gradient(135deg,#0d47a1,#1976d2);position:relative;margin-bottom:16px;box-shadow:0 4px 12px rgba(13,71,161,.3)}
+header::after{content:"";position:absolute;inset-inline:0;top:100%;height:12px;background:radial-gradient(circle at 18px 0,#1976d2 17px,transparent 18px) 0 0/36px 12px repeat-x}
+.card{box-shadow:0 2px 8px rgba(27,58,106,.08)}
+.sc,.tr,button.b{transition:transform .12s}.sc:active,.tr:active,button.b:active{transform:scale(.97)}
+#splash h1::before{content:"🛒";display:block;font-size:64px;animation:bob 1s ease-in-out infinite}
+#splash small{margin-top:18px;opacity:.85;font-size:15px}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){#splash h1::before{animation:none}}
+.bars{display:flex;gap:6px;align-items:flex-end;height:112px;margin-top:10px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:var(--mut)}.bar i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(var(--blue),#64b5f6)}
+.mt{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 2px}.mt i{display:block;height:100%;border-radius:6px}
+:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#0a1a33;--card:#10294d;--ink:#eaf2ff;--mut:#9db4d6;--blue:#38bdf8;--line:#21426e;--ok:#4ade80;--okbg:#0f3a2a;--bad:#ff8a80}
+body{background-color:#0a1a33}.sc .ic{background:#1b3f6e}.sc.o .ic{background:#5a3512}.sc.g .ic{background:#12452f}
+button.b{background:#0e7fc0}button.b.s{background:transparent;color:var(--blue)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;position:relative;display:flex;flex-direction:column;gap:4px}
+.pc img,.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:40px}
+.pr{background:#0d47a1;color:#fff;border-radius:8px;padding:2px 8px;align-self:flex-start;font-weight:700}
+.pc em{position:absolute;top:12px;inset-inline-start:12px;background:#e53935;color:#fff;border-radius:8px;padding:1px 7px;font-style:normal;font-size:13px;z-index:1}
+.pa{display:flex;gap:6px}.pa a{flex:1;text-align:center;background:#25d366;color:#fff;text-decoration:none;border-radius:8px;padding:6px 2px;font-size:13px;font-weight:700}
+.pa button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit}
+</style>
+</head>
+<body>
+<div id="splash"><h1>البقالة</h1><p>مرحباً بك</p><small>حساباتك مرتبة وبأمان</small></div>
+<div id="app"></div>
+<div id="nav"><button onclick="home()"><span>🏪</span>الرئيسية</button><button onclick="rep()"><span>📊</span>المبيعات</button><button onclick="custs()"><span>👥</span>الزبائن</button><button onclick="wallet()"><span>⚙️</span>الإعدادات</button></div>
+<script>
+var LIMIT=5000,DAY=86400000,db={owner:null,wallet:"",cust:[],stock:[]};
+try{var s=localStorage.getItem("baqala");if(s)db=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem("baqala",JSON.stringify(db))}catch(e){}}
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hash(s){var x=5381;for(var i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x)}
+function bal(c){return c.e.reduce(function(t,r){return t+(r.t==="p"?-r.v:r.v)},0)}
+function sales(days){var from=new Date();from.setHours(0,0,0,0);from=from.getTime()-(days-1)*DAY;
+ return db.cust.reduce(function(t,c){return t+c.e.filter(function(r){return r.t==="d"&&r.d>=from}).reduce(function(a,r){return a+r.v},0)},0)}
+function $(id){return document.getElementById(id)}
+function sms(c,text){return "sms:"+c.ph+"?body="+encodeURIComponent(text)}
+setTimeout(function(){var sp=$("splash");sp.style.opacity=0;setTimeout(function(){sp.style.display="none"},500)},1800);
+
+function bar(t,back){return '<header><span>'+t+'</span>'+(back?'<button onclick="'+back+'">رجوع</button>':'')+'</header><main>'}
+function login(){showNav(0);
+ $("app").innerHTML=bar("البقالة")+'<div class="card"><p class="mut">'+(db.owner?"التاجر: اترك رقم الجوال فارغاً وأدخل رمزك. العميل: أدخل رقمك وكلمة مرورك.":"أول مرة: أنشئ رمز التاجر (يعرفه صاحب المحل فقط).")+'</p>'
+ +(db.owner?'<input id="ph" inputmode="tel" placeholder="رقم الجوال (للعميل فقط)">':'<input id="on" placeholder="اسمك">')
+ +'<input id="pw" type="password" placeholder="'+(db.owner?"كلمة المرور / رمز التاجر":"رمز التاجر الجديد")+'">'
+ +'<button class="b" onclick="doLogin()">دخول</button><div class="msg" id="m"></div></div></main>';
+}
+function doLogin(){var pw=$("pw").value,ph=db.owner?$("ph").value.trim():"";
+ if(!pw){$("m").textContent="اكتب كلمة المرور";return}
+ if(!db.owner){db.owner=hash(pw);db.name=$("on").value.trim();save();return home()}
+ if(!ph){if(hash(pw)===db.owner)return home();$("m").textContent="الرمز غير صحيح";return}
+ var c=db.cust.filter(function(x){return x.ph===ph&&x.pw===hash(pw)})[0];
+ if(c)return mine(c.id);$("m").textContent="الرقم أو كلمة المرور غير صحيحة"}
+
+function greet(){var x=new Date().getHours();return x<12?"صباح الخير":x<17?"نهارك سعيد":"مساء الخير"}
+function meter(b){var p=Math.max(0,Math.min(100,Math.round(b/LIMIT*100))),col=p>=100?"var(--bad)":p>=70?"#e8710a":"var(--ok)";return '<div class="mt"><i style="width:'+p+'%;background:'+col+'"></i></div><span class="mut">'+p+'% من حد الدين ('+LIMIT+' ر.ي)</span>'}
+function chart(){var d0=new Date();d0.setHours(0,0,0,0);var days=[],mx=1,nm=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+ for(var i=6;i>=0;i--){var a=d0.getTime()-i*DAY,b=a+DAY,v=db.cust.reduce(function(t,c){return t+c.e.filter(function(r){return r.t==="d"&&r.d>=a&&r.d<b}).reduce(function(x,r){return x+r.v},0)},0);days.push([new Date(a).getDay(),v]);if(v>mx)mx=v}
+ return '<div class="card" style="margin-top:12px"><b>مبيعات آخر 7 أيام</b><div class="bars">'+days.map(function(p){return '<div class="bar"><i style="height:'+Math.max(4,Math.round(p[1]/mx*80))+'px"></i><span>'+nm[p[0]]+'</span></div>'}).join("")+'</div></div>'}
+function top(){var l=db.cust.filter(function(c){return bal(c)>0}).sort(function(a,b){return bal(b)-bal(a)}).slice(0,3);
+ return l.length?'<div class="card"><b>أعلى المدينين</b>'+l.map(function(c){return '<div class="row" onclick="stm('+c.id+')"><span>'+h(c.n)+'</span><b style="color:'+(bal(c)>=LIMIT?"var(--bad)":"#e8710a")+'">'+bal(c)+' ر.ي</b></div>'}).join("")+'</div>':''}
+function showNav(on){$("nav").style.display=on?"flex":"none"}
+function tile(cl,ic,t,s,f){return '<div class="sc '+cl+'" onclick="'+f+'"><div class="ic">'+ic+'</div><b class="tt">'+t+'</b><div class="mut">'+s+'</div></div>'}
+function srch(v){v=v.trim();$("sr").innerHTML=v?db.cust.filter(function(c){return c.n.indexOf(v)>-1}).map(function(c){return '<div class="row card" onclick="stm('+c.id+')"><span>'+h(c.n)+'</span><b>'+bal(c)+' ر.ي</b></div>'}).join("")||'<p class="mut">لا يوجد زبون بهذا الاسم</p>':""}
+function ev(v){var r="";if(/^[0-9+\-*\/(). ]+$/.test(v)){try{r=Function("return "+v)()}catch(e){}}$("rs").textContent=r}
+function calc(){showNav(1);$("app").innerHTML=bar("حاسبة سريعة","home()")+'<div class="card"><input id="ex" inputmode="decimal" placeholder="مثال: 3*250+1200" oninput="ev(this.value)"><b class="big" id="rs"></b></div></main>'}
+function rep(){showNav(1);$("app").innerHTML=bar("التقارير","home()")+'<div class="card"><b>تقرير المبيعات</b>'+[["اليوم",1],["الأسبوع",7],["الشهر",30],["السنة",365]].map(function(p){return '<div class="row"><span>'+p[0]+'</span><b>'+sales(p[1])+' ر.ي</b></div>'}).join("")+'</div></main>'}
+function home(){
+ showNav(1);
+ var total=db.cust.reduce(function(t,c){return t+bal(c)},0),owe=db.cust.filter(function(c){return bal(c)>0}).length;
+ var t1=sales(1),y=sales(2)-t1,pct=y>0?Math.round((t1-y)/y*100):null;
+ var d=new Date().toLocaleDateString("ar",{day:"numeric",month:"long",year:"numeric"});
+ var due=db.cust.filter(function(c){var b=bal(c);if(b<=0||!c.e.length)return false;var last=c.sms||c.e[0].d;return Date.now()-last>=30*DAY});
+ $("app").innerHTML=bar("🏪 البقالة - تطبيق التاجر","login()")
+ +'<p class="hello">'+greet()+'، '+h(db.name||"أيها التاجر")+' 👋</p><p class="mut">نظرة عامة على نشاطك اليوم — '+d+'</p>'
+ +'<div class="stats"><div class="sc" onclick="rep()"><div class="ic">📊</div><span class="mut">المبيعات اليوم</span><span class="big" style="color:var(--blue)">'+t1+' ر.ي</span><span class="mut" style="color:var(--ok)">'+(pct===null?"—":(pct>=0?"↗ +":"↘ ")+pct+"% عن الأمس")+'</span></div>'
+ +'<div class="sc o" onclick="custs()"><div class="ic">👛</div><span class="mut">إجمالي الديون</span><span class="big">'+total+' ر.ي</span><span class="mut" style="color:#e8710a">⚠️ '+owe+' عملاء مستحقين</span></div></div>'
+ +'<button class="tr" onclick="wallet()"><b>تحويل فلوس للتاجر</b>'+walletLine()+'</button>'
+ +'<input class="srch" placeholder="بحث عن اسم الزبون..." oninput="srch(this.value)"><div id="sr"></div>'
+ +'<div class="stats">'+tile("","👤","إضافة زبون","عميل جديد","custs()")+tile("g","💵",total+" ر.ي","سداد أو تسجيل دين","custs()")
+ +tile("o","🧮","حاسبة","حسابات سريعة","calc()")+tile("g","💰","إضافة دين / سداد","سداد أو تسجيل دين","custs()")
+ +tile("","📋","كشف الزبائن","عرض جميع الكشوفات","custs()")+tile("g","📦","المخزن","السلع والكميات","stock()")
+ +tile("o","⚙️","الإعدادات","إعدادات التطبيق","wallet()")+tile("g","📑","التقارير","تقرير المبيعات","rep()")+'</div>'
+ +chart()+top()+(due.length?'<div class="card" style="margin-top:12px"><b>تذكير مرّ عليه 30 يوماً</b>'+due.map(function(c){return '<div class="row"><span>'+h(c.n)+' — '+bal(c)+'</span><a href="'+sms(c,"تذكير من البقالة: عليك دين "+bal(c)+" ريال. نرجو السداد.")+'" onclick="mark('+c.id+')">أرسل رسالة</a></div>'}).join("")+'</div>':'')+'</main>'}
+function homeOld(){
+ var total=db.cust.reduce(function(t,c){return t+bal(c)},0);
+ var due=db.cust.filter(function(c){var b=bal(c);if(b<=0||!c.e.length)return false;
+  var last=c.sms||c.e[0].d;return Date.now()-last>=30*DAY});
+ $("app").innerHTML=bar("لوحة التاجر",'login()')
+ +'<div class="grid"><div class="stat"><b>'+sales(1)+'</b><span>مبيعات اليوم</span></div><div class="stat"><b>'+sales(7)+'</b><span>الأسبوع</span></div>'
+ +'<div class="stat"><b>'+sales(30)+'</b><span>الشهر</span></div><div class="stat"><b>'+sales(365)+'</b><span>السنة</span></div>'
+ +'<div class="stat"><b>'+total+'</b><span>إجمالي الديون (ريال)</span></div><div class="stat"><b>'+db.cust.length+'</b><span>عدد العملاء</span></div></div><br>'
+ +'<div class="grid"><button class="b" onclick="custs()">الديون والعملاء</button><button class="b" onclick="stock()">المخزن</button>'
+ +'<button class="b s" onclick="wallet()">حساب المحفظة</button><button class="b s" onclick="home()">تحديث</button></div>'
+ +(due.length?'<div class="card"><b>تذكير مرّ عليه 30 يوماً</b>'+due.map(function(c){return '<div class="row"><span>'+h(c.n)+' — '+bal(c)+'</span><a href="'+sms(c,"تذكير من البقالة: عليك دين "+bal(c)+" ريال. نرجو السداد.")+'" onclick="mark('+c.id+')">أرسل رسالة</a></div>'}).join("")+'</div>':'')
+ +'<p class="mut">رصيد المحفظة المسجلة: '+(db.wallet?h(db.wallet):"لم تُضف بعد")+'</p></main>'}
+function mark(id){db.cust.forEach(function(c){if(c.id===id)c.sms=Date.now()});save()}
+function acc(){if(!db.accts){db.accts=[];if(db.wallet){var p=db.wallet.split(" - ");db.accts.push({n:p[0],no:p[1]||"",nm:"",b:0})}}return db.accts}
+function walletLine(){var a=acc();return a.length?"رصيد حساباتك: "+a.reduce(function(t,x){return t+(x.b||0)},0)+" ر.ي ("+a.length+" حسابات)":"أضف حساباتك (جيب / كريمي / غيرها)"}
+function payInfo(){var a=acc();return a.length?a.map(function(x){return h(x.n)+": "+h(x.no)+(x.nm?" ("+h(x.nm)+")":"")}).join("<br>"):"اسأل التاجر"}
+var pendDel=-1;
+function addA(){var no=$("wnum").value.trim();if(!no){$("m").textContent="اكتب رقم الحساب";return}
+ acc().push({n:$("wn").value,no:no,nm:$("wnm").value.trim(),b:parseFloat($("wb").value)||0});save();wallet()}
+function setB(k,v){acc()[k].b=parseFloat(v)||0;save()}
+function delA(k){if(pendDel===k){acc().splice(k,1);pendDel=-1;save()}else pendDel=k;wallet()}
+function wallet(){showNav(1);var a=acc();
+ $("app").innerHTML=bar("حساباتي في المحافظ",'home()')+'<div class="card"><b>إضافة حساب</b><select id="wn"><option>جيب</option><option>كريمي جوال</option><option>ون كاش</option><option>موبايل موني</option><option>حساب بنكي</option><option>محفظة أخرى</option></select><input id="wnum" inputmode="tel" placeholder="رقم الحساب"><input id="wnm" placeholder="الاسم على الحساب"><input id="wb" inputmode="decimal" placeholder="الرصيد الحالي (اختياري)"><button class="b" onclick="addA()">حفظ الحساب</button><div class="msg" id="m"></div></div>'
+ +'<div class="card"><b>حساباتي</b>'+(a.length?a.map(function(x,k){return '<div class="row"><span>'+h(x.n)+'<br><span class="mut">'+h(x.no)+(x.nm?" — "+h(x.nm):"")+'</span></span><span><input value="'+(x.b||0)+'" inputmode="decimal" style="width:90px;display:inline-block" onchange="setB('+k+',this.value)"> <a href="#" onclick="delA('+k+');return false" style="color:var(--bad)">'+(pendDel===k?"اضغط للتأكيد":"حذف")+'</a></span></div>'}).join(""):'<p class="mut">لا توجد حسابات. أضف حساب جيب أو كريمي ليراه عملاؤك عند السداد.</p>')+'</div><p class="mut">يرى العميل أرقام الحسابات فقط ليحوّل إليها، أما الأرصدة فلا يراها غيرك.</p></main>'}
+function walletOld(){$("app").innerHTML=bar("حساب المحفظة",'home()')+'<div class="card"><select id="wn"><option>جيب</option><option>كريمي جوال</option><option>ون كاش</option><option>موبايل موني</option><option>محفظة أخرى</option></select><input id="wnum" inputmode="tel" placeholder="رقم الحساب"><button class="b" onclick="db.wallet=$(\'wn\').value+\' - \'+$(\'wnum\').value;save();home()">حفظ</button></div></main>'}
+
+function custs(){
+ $("app").innerHTML=bar("العملاء",'home()')+'<div class="card"><input id="cn" placeholder="اسم العميل"><input id="cp" inputmode="tel" placeholder="رقم الجوال"><input id="cw" placeholder="كلمة مرور العميل"><button class="b" onclick="addC()">إضافة عميل</button><div class="msg" id="m"></div></div>'
+ +'<div class="card">'+(db.cust.length?db.cust.map(function(c){return '<div class="row" onclick="stm('+c.id+')"><span>'+h(c.n)+'</span><b>'+bal(c)+' ريال</b></div>'}).join(""):'<p class="mut">لا يوجد عملاء بعد. أضف أول عميل.</p>')+'</div></main>'}
+function addC(){var n=$("cn").value.trim(),p=$("cp").value.trim(),w=$("cw").value;
+ if(!n||!p||!w){$("m").textContent="املأ الاسم والجوال وكلمة المرور";return}
+ if(db.cust.some(function(c){return c.ph===p})){$("m").textContent="الرقم مسجل مسبقاً";return}
+ db.cust.push({id:Date.now(),n:n,ph:p,pw:hash(w),e:[],sms:0});save();custs()}
+
+function table(c){return '<table><tr><th>السلعة</th><th>السعر</th><th>الرصيد</th><th></th></tr>'
+ +(function(){var run=0;return c.e.map(function(r){run+=r.t==="p"?-r.v:r.v;return '<tr class="'+(r.t==="p"?"paid":"")+'"><td>'+h(r.i)+'</td><td>'+r.v+'</td><td>'+run+'</td><td class="tick">'+(r.t==="p"?"✔":"")+'</td></tr>'}).join("")})()+'</table>'}
+function stm(id,msg){var c=db.cust.filter(function(x){return x.id===id})[0],b=bal(c);
+ var items={};db.cust.forEach(function(x){x.e.forEach(function(r){if(r.t==="d")items[r.i]=1})});
+ $("app").innerHTML=bar(h(c.n),'custs()')+'<div class="card"><b>الرصيد الحالي: '+b+' ريال</b>'+meter(b)+(b>=LIMIT?'<div class="msg">الدين موقوف حتى يسدد العميل</div>':'')
+ +'<datalist id="dl">'+Object.keys(items).map(function(k){return '<option value="'+h(k)+'">'}).join("")+'</datalist>'
+ +'<input id="it" list="dl" placeholder="السلعة"><input id="pr" inputmode="decimal" placeholder="السعر">'
+ +'<button class="b" onclick="addD('+id+')">إضافة دين</button><button class="b s" onclick="addP('+id+')">تسجيل سداد (✔)</button><div class="msg" id="m">'+(msg||"")+'</div>'
+ +'<a style="display:block;text-align:center;text-decoration:none;padding:13px;border-radius:10px;border:1px solid var(--blue);color:var(--blue);margin:5px 0;font-weight:700" href="'+sms(c,"كشف حسابك من البقالة: رصيدك الحالي "+b+" ريال")+'">إرسال الرصيد للعميل برسالة</a><button class="b s" onclick="cf('+id+')">📤 ملف حساب العميل (يفتحه في تطبيقه)</button><button class="b s" onclick="rp('+id+')">إعادة تعيين كلمة مرور العميل</button></div><div class="card">'+table(c)+'</div></main>'}
+function addD(id){var c=db.cust.filter(function(x){return x.id===id})[0],i=$("it").value.trim(),v=parseFloat($("pr").value);
+ if(!i||!(v>0))return stm(id,"اكتب السلعة والسعر");
+ if(bal(c)>=LIMIT)return stm(id,"موقوف: وصل العميل 5000 ريال ويجب أن يسدد أولاً");
+ c.e.push({i:i,v:v,t:"d",d:Date.now()});save();
+ if(bal(c)>=LIMIT){c.sms=Date.now();save();$("app").innerHTML=bar("تنبيه",'stm('+id+')')+'<div class="card"><p>وصل دين '+h(c.n)+' إلى '+bal(c)+' ريال وتوقف الدين عليه. أرسل له الرسالة:</p><a class="b" style="display:block;text-align:center;text-decoration:none;padding:13px;border-radius:10px;background:var(--blue);color:#fff" href="'+sms(c,"تنبيه من البقالة: وصل دينك "+bal(c)+" ريال. تم إيقاف الدين حتى السداد.")+'">إرسال الرسالة النصية</a></div></main>';return}
+ stm(id)}
+function addP(id){var c=db.cust.filter(function(x){return x.id===id})[0],v=parseFloat($("pr").value);
+ if(!(v>0))return stm(id,"اكتب مبلغ السداد في خانة السعر");
+ c.e.push({i:$("it").value.trim()||"سداد",v:v,t:"p",d:Date.now()});save();stm(id)}
+function rp(id){var c=db.cust.filter(function(x){return x.id===id})[0];
+ $("app").innerHTML=bar("كلمة مرور جديدة",'stm('+id+')')+'<div class="card"><input id="np" placeholder="كلمة المرور الجديدة"><button class="b" onclick="var v=$(\'np\').value;if(v){db.cust.filter(function(x){return x.id==='+id+'})[0].pw=hash(v);save();stm('+id+')}">حفظ</button></div></main>'}
+
+function stock(){
+ $("app").innerHTML=bar("المخزن",'home()')+'<div class="card"><input id="si" placeholder="اسم السلعة"><input id="sq" inputmode="numeric" placeholder="الكمية"><button class="b" onclick="addS()">حفظ في المخزن</button></div><div class="card">'
+ +(db.stock.length?db.stock.map(function(s,k){return '<div class="row"><span>'+h(s.i)+'</span><b>'+s.q+'</b></div>'}).join(""):'<p class="mut">المخزن فارغ. أضف أول سلعة.</p>')+'</div></main>'}
+function addS(){var i=$("si").value.trim(),q=parseInt($("sq").value,10);if(!i||isNaN(q))return;
+ var f=db.stock.filter(function(s){return s.i===i})[0];if(f)f.q=q;else db.stock.push({i:i,q:q});save();stock()}
+
+function mine(id){showNav(0);var c=db.cust.filter(function(x){return x.id===id})[0];
+ $("app").innerHTML=bar("حسابي — "+h(c.n),'login()')+'<div class="card"><b>رصيدك الحالي: '+bal(c)+' ريال</b>'+meter(bal(c))+'<p class="mut">لسداد مشترياتك حوّل إلى: '+payInfo()+'</p></div><div class="card">'+table(c)+'</div></main>'}
+/* ===== الإصدار الثاني: متجر + أدوار + ترويج ===== */
+function WA(){return db.wa||"967781371015"}
+function ro(){return db.role==="cust"}
+function rs(_,t){return "https://wa.me/"+WA()+"?text="+encodeURIComponent(t)}
+function np(p){return p.off?Math.round(p.p*(100-p.off)/100):p.p}
+function shareT(t){if(navigator.share)navigator.share({text:t}).catch(function(){});else location.href="https://wa.me/?text="+encodeURIComponent(t)}
+function shareApp(){var u=location.href.split("#")[0],t="تسوّق من "+(db.shop||"البقالة")+" "+u;if(navigator.share)navigator.share({title:"البقالة",text:"تسوّق من "+(db.shop||"البقالة"),url:u}).catch(function(){});else location.href="https://wa.me/?text="+encodeURIComponent(t)}
+function dl(nm,o){var b=new Blob([JSON.stringify(o)],{type:"application/json"}),f=new File([b],nm,{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:nm}).catch(function(){});
+ else{var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm;a.click()}}
+function pub(){return {shop:db.shop||"البقالة",wa:WA(),accts:acc().map(function(a){return {n:a.n,no:a.no,nm:a.nm}}),prod:db.prod||[]}}
+function cf(id){var c=db.cust.filter(function(x){return x.id===id})[0],o=pub();o.me={n:c.n,ph:c.ph,pw:c.pw,e:c.e};dl("account-"+c.ph+".json",o)}
+function start(){if(!db.role){showNav(0);$("app").innerHTML=bar("البقالة")+'<div class="card"><p>مرحباً بك! من أنت؟</p><button class="b" onclick="setRole(\'owner\')">🏪 أنا التاجر</button><button class="b s" onclick="setRole(\'cust\')">🛍️ أنا زبون</button></div></main>';return}
+ if(ro())chome();else login()}
+function setRole(r){db.role=r;save();start()}
+
+/* ----- شاشة الزبون (قراءة فقط) ----- */
+function chome(){showNav(0);
+ $("app").innerHTML=bar("🛍️ "+h(db.shop||"البقالة"))+'<p class="hello">'+greet()+' 👋</p><p class="mut">تصفّح المنتجات واطلب عبر واتساب.</p><div class="stats">'
+ +tile("","🛒","المتجر","تصفح المنتجات","shop()")+tile("g","📒","حسابي","رصيدك وديونك","myview()")+tile("o","💳","طرق الدفع","حسابات التاجر","pay()")
+ +tile("g","💬","اطلب واتساب","تواصل مع التاجر","location.href=rs(0,'مرحباً، أريد الطلب')")+tile("","📤","شارك التطبيق","مع أصدقائك","shareApp()")+tile("o","📥","تحديث من التاجر","استيراد ملف","imp()")+'</div></main>'}
+function pay(){showNav(0);$("app").innerHTML=bar("💳 طرق الدفع","chome()")+'<div class="card"><p>'+payInfo()+'</p></div></main>'}
+function imp(){showNav(0);$("app").innerHTML=bar("📥 تحديث من التاجر","chome()")+'<div class="card"><p class="mut">اختر الملف الذي أرسله لك التاجر.</p><input id="fi" type="file" accept=".json,application/json"><button class="b" onclick="doImp()">استيراد</button><div class="msg" id="m"></div></div></main>'}
+function doImp(){var f=$("fi").files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.prod)throw 0;
+ db.prod=o.prod.map(function(p){var old=(db.prod||[]).filter(function(x){return x.id===p.id})[0];p.l=old?old.l:0;return p});
+ db.shop=o.shop;db.wa=o.wa;db.accts=o.accts;if(o.me)db.me=o.me;save();chome()}catch(e){$("m").textContent="الملف غير صالح"}};r.readAsText(f)}
+function myview(){showNav(0);$("app").innerHTML=bar("📒 حسابي","chome()")+(db.me?'<div class="card"><input id="vp" type="password" placeholder="كلمة مرور حسابك"><button class="b" onclick="openMe()">عرض حسابي</button><div class="msg" id="m"></div></div>':'<div class="card"><p>لا يوجد حساب بعد. اطلب من التاجر ملف حسابك ثم استورده.</p></div>')+'</main>'}
+function openMe(){var m=db.me;if(hash($("vp").value)!==m.pw){$("m").textContent="كلمة المرور غير صحيحة";return}
+ var c={e:m.e},b=bal(c);$("app").innerHTML=bar("حسابي — "+h(m.n),"chome()")+'<div class="card"><b>رصيدك: '+b+' ر.ي</b>'+meter(b)+'<p class="mut">للسداد حوّل إلى:<br>'+payInfo()+'</p></div><div class="card">'+table(c)+'</div></main>'}
+
+/* ----- المتجر (للجميع) ----- */
+function shop(q){showNav(ro()?0:1);var l=(db.prod||[]).filter(function(p){return !q||p.n.indexOf(q)>-1});
+ $("app").innerHTML=bar("🛒 المتجر",ro()?"chome()":"home()")+'<input class="srch" placeholder="ابحث عن منتج..." value="'+h(q||"")+'" onchange="shop(this.value)"><div class="pg">'+(l.length?l.map(pcard).join(""):'<p class="mut">لا توجد منتجات بعد.</p>')+'</div></main>'}
+function pcard(p){var n=np(p);return '<div class="pc">'+(p.off?'<em>-'+p.off+'%</em>':'')+(p.img?'<img src="'+p.img+'" alt="">':'<div class="ph">📦</div>')+'<b>'+h(p.n)+'</b>'+(p.q===0?'<span style="color:var(--bad)">نفد</span>':'')
+ +'<span class="pr">'+(p.off?'<s>'+p.p+'</s> ':'')+n+' ر.ي</span><div class="pa"><a href="'+rs(0,"أريد طلب: "+p.n+" بسعر "+n+" ريال")+'">طلب واتساب</a><button onclick="like('+p.id+')">❤ '+(p.l||0)+'</button></div></div>'}
+function like(id){var p=db.prod.filter(function(x){return x.id===id})[0];p.l=(p.l||0)+1;save();shop()}
+
+/* ----- المنتجات والمخزن (للتاجر فقط) ----- */
+var pendP=-1;
+function stock(){prods()}
+function prods(){showNav(1);var l=db.prod||[];
+ $("app").innerHTML=bar("📦 المنتجات والمخزن","home()")+'<div class="card"><b>إضافة منتج</b><input id="pn" placeholder="اسم المنتج"><input id="pp" inputmode="decimal" placeholder="السعر (ر.ي)"><input id="pq" inputmode="numeric" placeholder="الكمية في المخزن"><input id="po" inputmode="numeric" placeholder="نسبة خصم % (اختياري)"><input id="pi" type="file" accept="image/*"><button class="b" onclick="addPr()">حفظ المنتج</button><div class="msg" id="m"></div></div>'
+ +'<div class="card"><span class="mut">السعر | الكمية | ترويج | حذف</span>'+(l.length?l.map(prow).join(""):'<p class="mut">لا توجد منتجات.</p>')+'</div></main>'}
+function prow(p){return '<div class="row"><span style="display:flex;gap:8px;align-items:center">'+(p.img?'<img src="'+p.img+'" style="width:44px;height:44px;border-radius:8px;object-fit:cover">':'📦')+'<span>'+h(p.n)+'</span></span><span style="display:flex;gap:4px;align-items:center"><input style="width:72px" value="'+p.p+'" onchange="ed('+p.id+',\'p\',this.value)"><input style="width:54px" value="'+(p.q||0)+'" onchange="ed('+p.id+',\'q\',this.value)"><a href="#" onclick="promoP('+p.id+');return false">📣</a><a href="#" style="color:var(--bad)" onclick="dp('+p.id+');return false">'+(pendP===p.id?"تأكيد":"🗑")+'</a></span></div>'}
+function addPr(){var n=$("pn").value.trim(),pr=parseFloat($("pp").value),f=$("pi").files[0];if(!n||!(pr>0)){$("m").textContent="اكتب الاسم والسعر";return}
+ var done=function(img){(db.prod=db.prod||[]).push({id:Date.now(),n:n,p:pr,q:parseInt($("pq").value,10)||0,off:parseInt($("po").value,10)||0,img:img||"",l:0});save();prods()};
+ if(!f)return done("");var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);done(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(f)}
+function ed(id,k,v){var p=db.prod.filter(function(x){return x.id===id})[0];p[k]=parseFloat(v)||0;save()}
+function dp(id){if(pendP===id){db.prod=db.prod.filter(function(x){return x.id!==id});pendP=-1;save()}else pendP=id;prods()}
+function promoP(id){var p=db.prod.filter(function(x){return x.id===id})[0];shareT("🔥 "+p.n+" بسعر "+np(p)+" ريال فقط"+(p.off?" (خصم "+p.off+"%)":"")+"\nللطلب واتساب: "+WA())}
+
+/* ----- ترويج وتصدير وإعدادات ----- */
+function promo(){showNav(1);var t="🔥 عروض "+(db.shop||"البقالة")+"\n"+(db.prod||[]).slice(0,8).map(function(p){return "• "+p.n+" — "+np(p)+" ريال"+(p.off?" (خصم "+p.off+"%)":"")}).join("\n")+"\nللطلب واتساب: "+WA();
+ $("app").innerHTML=bar("📣 ترويج وتسويق","home()")+'<div class="card"><b>رسالة عروضك (يمكنك تعديلها)</b><textarea id="pt" rows="8" style="width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit">'+h(t)+'</textarea><button class="b" style="background:#25d366" onclick="location.href=\'https://wa.me/?text=\'+encodeURIComponent($(\'pt\').value)">إرسال على واتساب</button><button class="b s" onclick="shareT($(\'pt\').value)">مشاركة</button></div><button class="b" onclick="shareApp()">📤 شارك التطبيق مع الناس</button></main>'}
+function exp(){showNav(1);$("app").innerHTML=bar("📤 الكتالوج للزبائن","home()")+'<div class="card"><p class="mut">اصنع ملفاً فيه منتجاتك وطرق الدفع وأرسله للزبائن على واتساب. يفتحونه من تطبيقهم فيرون المنتجات بدون إنترنت. لا يتضمن أرصدة محافظك.</p><button class="b" onclick="dl(\'katalog.json\',pub())">إرسال / حفظ الكتالوج</button></div></main>'}
+function sett(){showNav(1);$("app").innerHTML=bar("⚙️ الإعدادات","home()")+'<div class="card"><input id="sn" placeholder="اسم المتجر" value="'+h(db.shop||"")+'"><input id="on2" placeholder="اسمك" value="'+h(db.name||"")+'"><input id="wa" inputmode="tel" placeholder="رقم واتساب للطلبات" value="'+h(WA())+'"><button class="b" onclick="db.shop=$(\'sn\').value;db.name=$(\'on2\').value;db.wa=$(\'wa\').value.replace(/\\D/g,\'\');save();home()">حفظ</button></div><button class="b s" onclick="wallet()">💳 حساباتي في المحافظ</button><button class="b s" onclick="exp()">📤 ملف الكتالوج للزبائن</button></main>'}
+
+/* ----- الرئيسية للتاجر ----- */
+function home(){showNav(1);
+ var total=db.cust.reduce(function(t,c){return t+bal(c)},0),owe=db.cust.filter(function(c){return bal(c)>0}).length,t1=sales(1),y=sales(2)-t1,pct=y>0?Math.round((t1-y)/y*100):null;
+ var d=new Date().toLocaleDateString("ar",{day:"numeric",month:"long",year:"numeric"});
+ var due=db.cust.filter(function(c){var b=bal(c);if(b<=0||!c.e.length)return false;return Date.now()-(c.sms||c.e[0].d)>=30*DAY});
+ $("app").innerHTML=bar("🏪 "+h(db.shop||"البقالة")+" - تطبيق التاجر","login()")+'<p class="hello">'+greet()+'، '+h(db.name||"أيها التاجر")+' 👋</p><p class="mut">نظرة عامة على نشاطك اليوم — '+d+'</p>'
+ +'<div class="stats"><div class="sc" onclick="rep()"><div class="ic">📊</div><span class="mut">المبيعات اليوم</span><span class="big" style="color:var(--blue)">'+t1+' ر.ي</span><span class="mut" style="color:var(--ok)">'+(pct===null?"—":(pct>=0?"↗ +":"↘ ")+pct+"% عن الأمس")+'</span></div>'
+ +'<div class="sc o" onclick="custs()"><div class="ic">👛</div><span class="mut">إجمالي الديون</span><span class="big">'+total+' ر.ي</span><span class="mut" style="color:#e8710a">⚠️ '+owe+' عملاء مستحقين</span></div></div>'
+ +'<button class="tr" onclick="wallet()">'+walletLine()+'</button>'
+ +'<div class="stats">'+tile("","📦","المنتجات","إضافة وتعديل","prods()")+tile("g","🛒","المتجر","كما يراه الزبون","shop()")+tile("","👥","العملاء والديون","سداد أو تسجيل دين","custs()")+tile("o","📣","ترويج","عروض ومشاركة","promo()")
+ +tile("g","📑","التقارير","تقرير المبيعات","rep()")+tile("o","🧮","حاسبة","حسابات سريعة","calc()")+tile("","📤","كتالوج الزبائن","ملف للزبائن","exp()")+tile("g","⚙️","الإعدادات","المتجر والواتساب","sett()")+'</div>'
+ +chart()+top()+(due.length?'<div class="card" style="margin-top:12px"><b>تذكير مرّ عليه 30 يوماً</b>'+due.map(function(c){return '<div class="row"><span>'+h(c.n)+' — '+bal(c)+'</span><a href="'+sms(c,"تذكير من البقالة: عليك دين "+bal(c)+" ريال. نرجو السداد.")+'" onclick="mark('+c.id+')">أرسل رسالة</a></div>'}).join("")+'</div>':'')+'</main>'}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+start();
+
+</script>
+</body>
+</html>
