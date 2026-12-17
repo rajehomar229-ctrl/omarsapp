@@ -104,7 +104,7 @@ function meter(b){var p=Math.max(0,Math.min(100,Math.round(b/LIMIT*100))),col=p>
 function chart(){var d0=new Date();d0.setHours(0,0,0,0);var days=[],mx=1,nm=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
  for(var i=6;i>=0;i--){var a=d0.getTime()-i*DAY,b=a+DAY,v=db.cust.reduce(function(t,c){return t+c.e.filter(function(r){return r.t==="d"&&r.d>=a&&r.d<b}).reduce(function(x,r){return x+r.v},0)},0);days.push([new Date(a).getDay(),v]);if(v>mx)mx=v}
  return '<div class="card" style="margin-top:12px"><b>مبيعات آخر 7 أيام</b><div class="bars">'+days.map(function(p){return '<div class="bar"><i style="height:'+Math.max(4,Math.round(p[1]/mx*80))+'px"></i><span>'+nm[p[0]]+'</span></div>'}).join("")+'</div></div>'}
-function top(){var l=db.cust.filter(function(c){return bal(c)>0}).sort(function(a,b){return bal(b)-bal(a)}).slice(0,3);
+function topDebt(){var l=db.cust.filter(function(c){return bal(c)>0}).sort(function(a,b){return bal(b)-bal(a)}).slice(0,3);
  return l.length?'<div class="card"><b>أعلى المدينين</b>'+l.map(function(c){return '<div class="row" onclick="stm('+c.id+')"><span>'+h(c.n)+'</span><b style="color:'+(bal(c)>=LIMIT?"var(--bad)":"#e8710a")+'">'+bal(c)+' ر.ي</b></div>'}).join("")+'</div>':''}
 function showNav(on){$("nav").style.display=on?"flex":"none"}
 function tile(cl,ic,t,s,f){return '<div class="sc '+cl+'" onclick="'+f+'"><div class="ic">'+ic+'</div><b class="tt">'+t+'</b><div class="mut">'+s+'</div></div>'}
@@ -128,7 +128,7 @@ function home(){
  +tile("o","🧮","حاسبة","حسابات سريعة","calc()")+tile("g","💰","إضافة دين / سداد","سداد أو تسجيل دين","custs()")
  +tile("","📋","كشف الزبائن","عرض جميع الكشوفات","custs()")+tile("g","📦","المخزن","السلع والكميات","stock()")
  +tile("o","⚙️","الإعدادات","إعدادات التطبيق","wallet()")+tile("g","📑","التقارير","تقرير المبيعات","rep()")+'</div>'
- +chart()+top()+(due.length?'<div class="card" style="margin-top:12px"><b>تذكير مرّ عليه 30 يوماً</b>'+due.map(function(c){return '<div class="row"><span>'+h(c.n)+' — '+bal(c)+'</span><a href="'+sms(c,"تذكير من البقالة: عليك دين "+bal(c)+" ريال. نرجو السداد.")+'" onclick="mark('+c.id+')">أرسل رسالة</a></div>'}).join("")+'</div>':'')+'</main>'}
+ +chart()+topDebt()+(due.length?'<div class="card" style="margin-top:12px"><b>تذكير مرّ عليه 30 يوماً</b>'+due.map(function(c){return '<div class="row"><span>'+h(c.n)+' — '+bal(c)+'</span><a href="'+sms(c,"تذكير من البقالة: عليك دين "+bal(c)+" ريال. نرجو السداد.")+'" onclick="mark('+c.id+')">أرسل رسالة</a></div>'}).join("")+'</div>':'')+'</main>'}
 function homeOld(){
  var total=db.cust.reduce(function(t,c){return t+bal(c)},0);
  var due=db.cust.filter(function(c){var b=bal(c);if(b<=0||!c.e.length)return false;
@@ -260,7 +260,7 @@ function home(){showNav(1);
  +'<button class="tr" onclick="wallet()">'+walletLine()+'</button>'
  +'<div class="stats">'+tile("","📦","المنتجات","إضافة وتعديل","prods()")+tile("g","🛒","المتجر","كما يراه الزبون","shop()")+tile("","👥","العملاء والديون","سداد أو تسجيل دين","custs()")+tile("o","📣","ترويج","عروض ومشاركة","promo()")
  +tile("g","📑","التقارير","تقرير المبيعات","rep()")+tile("o","🧮","حاسبة","حسابات سريعة","calc()")+tile("","📤","كتالوج الزبائن","ملف للزبائن","exp()")+tile("g","⚙️","الإعدادات","المتجر والواتساب","sett()")+'</div>'
- +chart()+top()+(due.length?'<div class="card" style="margin-top:12px"><b>تذكير مرّ عليه 30 يوماً</b>'+due.map(function(c){return '<div class="row"><span>'+h(c.n)+' — '+bal(c)+'</span><a href="'+sms(c,"تذكير من البقالة: عليك دين "+bal(c)+" ريال. نرجو السداد.")+'" onclick="mark('+c.id+')">أرسل رسالة</a></div>'}).join("")+'</div>':'')+'</main>'}
+ +chart()+topDebt()+(due.length?'<div class="card" style="margin-top:12px"><b>تذكير مرّ عليه 30 يوماً</b>'+due.map(function(c){return '<div class="row"><span>'+h(c.n)+' — '+bal(c)+'</span><a href="'+sms(c,"تذكير من البقالة: عليك دين "+bal(c)+" ريال. نرجو السداد.")+'" onclick="mark('+c.id+')">أرسل رسالة</a></div>'}).join("")+'</div>':'')+'</main>'}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 start();
 
